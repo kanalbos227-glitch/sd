@@ -1,0 +1,6 @@
+{
+  "name": "Van der Linde, 1882",
+  "description": "1882 yılında genç Arthur Morgan'ın gözünden Dutch van der Linde çetesinin dinlenme kampı, rol dağılımı ve Blackwater hazırlık hikayesi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

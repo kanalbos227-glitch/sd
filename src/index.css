@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-obsidian: #12100E;
+  --color-soot: #1A1613;
+  --color-bark: #241E1A;
+  --color-hairline: #312924;
+  --color-bone: #EFE9DE;
+  --color-ash: #B5AA9C;
+  --color-smoke: #8F8477;
+  --color-crimson: #A6261E;
+  --color-crimson-bright: #C1352C;
+  --color-brass: #C49A52;
+}
+
+:root {
+  --t-bg: #12100E;
+  --t-bg-alt: #161310;
+  --t-bg-deep: #14110F;
+  --t-surface: #1A1613;
+  --t-surface-hover: #211A16;
+  --t-border: #2C2520;
+  --t-border-strong: #3A3029;
+  --t-text: #EFE9DE;
+  --t-text-soft: #D9D0C3;
+  --t-muted: #9C9082;
+  --t-accent: #A6261E;
+  --t-accent-hover: #C1352C;
+  --t-accent-text: #F6F1E7;
+  --t-highlight: #C49A52;
+  --t-warning: #DF806E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--t-bg);
+    color: var(--t-text);
+    font-family: var(--font-serif);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--t-bg);
+    color: var(--t-text);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--t-highlight);
+    outline-offset: 2px;
+  }
+
+  input[type='range'].theme-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 0;
+    background: var(--t-border-strong);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type='range'].theme-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--t-highlight);
+    border: 1px solid var(--t-bg);
+    cursor: pointer;
+  }
+
+  input[type='range'].theme-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--t-highlight);
+    border: 1px solid var(--t-bg);
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 600;
+  float: left;
+  line-height: 0.86;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: var(--t-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
